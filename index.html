@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Bonsa Ahmed | IT Student - Web Development & Software Engineering</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Personal portfolio of Bonsa Ahmed, an Information Technology student focused on Web Development and Software Engineering with HTML, CSS, and Java.">
+  <meta name="keywords" content="Bonsa Ahmed, IT Student, Department of Information Technology, Web Development, Software Engineering, HTML, CSS, Java, Portfolio">
+  <meta name="author" content="Bonsa Ahmed">
+  <meta property="og:title" content="Bonsa Ahmed | IT Student Portfolio">
+  <meta property="og:description" content="Explore the technical portfolio, skills, current projects, and future project roadmap of Bonsa Ahmed.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon (Data URI Tech Icon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Background Glow Elements -->
+  <div class="bg-ambient-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-ambient-blob blob-2" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION MENU
+       ======================================================================== -->
+  <header class="header" id="header">
+    <div class="container navbar">
+      <!-- Brand Logo -->
+      <a href="#home" class="logo" aria-label="Bonsa Ahmed Portfolio Home">
+        <span class="logo-tag">&lt;</span>
+        <span class="logo-name">Bonsa Ahmed</span>
+        <span class="logo-tag">/&gt;</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#future-projects" class="nav-link">Future Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions (Theme Toggle, Resume Button, Mobile Hamburger) -->
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark/light mode" title="Switch Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+
+        <!-- Resume / Get In Touch CTA -->
+        <a href="#contact" class="btn btn-sm btn-primary">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Contact Me</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="hamburger" id="hamburger-btn" aria-label="Open mobile navigation menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: HOME (HERO)
+         ====================================================================== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Text Content -->
+          <div class="hero-content reveal">
+            <!-- Opportunity Status Pill -->
+            <div class="hero-status-pill">
+              <span class="status-dot"></span>
+              <span>Bonsa Ahmed <span aria-hidden="true">·</span> IT Student &amp; Creative Developer</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="gradient-text">Bonsa Ahmed</span>
+            </h1>
+
+            <!-- Animated Typewriter Subheading -->
+            <div class="hero-typewriter-container" aria-live="polite">
+              <span id="typewriter-text"></span>
+              <span class="typewriter-cursor">|</span>
+            </div>
+
+            <!-- Professional Introduction -->
+            <p class="hero-description">
+              Welcome to my portfolio! I am an ambitious Information Technology student focused on <strong>Web Development</strong> and <strong>Software Engineering</strong>. Driven by technical curiosity, I build responsive user interfaces with <strong>HTML &amp; CSS</strong> and develop my programming foundation with <strong>Java</strong>.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#future-projects" class="btn btn-secondary">
+                <i class="fa-solid fa-rocket"></i>
+                <span>Future Projects</span>
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Get In Touch</span>
+              </a>
+            </div>
+
+            <!-- Social Media Quick Links -->
+            <div class="hero-socials">
+              <span class="hero-social-label">Find Me:</span>
+              <div class="social-links-list">
+                <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub Profile">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn Profile">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:bonm26119@gmail.com" class="social-icon-btn" aria-label="Send Email">
+                  <i class="fa-solid fa-envelope"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Graphic / Interactive Visual -->
+          <div class="hero-visual reveal">
+            <div class="hero-portrait-stage" id="hero-portrait-stage">
+              <div class="hero-orbit hero-orbit--back" aria-hidden="true"></div>
+              <div class="hero-orbit hero-orbit--front" aria-hidden="true"></div>
+              <figure class="hero-photo-frame">
+                <img
+                  src="assets/images/profile-bonsa.jpg"
+                  alt="Bonsa Ahmed, IT student and developer"
+                  class="hero-portrait-image"
+                  width="768"
+                  height="1024"
+                  fetchpriority="high"
+                >
+                <figcaption class="hero-photo-caption">
+                  <span>Curious by nature</span>
+                  <strong>Building what's next.</strong>
+                </figcaption>
+              </figure>
+
+              <div class="floating-pill pill-1">
+                <i class="fa-brands fa-java" aria-hidden="true"></i>
+                <span>Java &amp; Web</span>
+              </div>
+              <div class="floating-pill pill-2">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <span>Web Developer</span>
+              </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <a href="#about" class="hero-scroll-cue" aria-label="Scroll to learn more about Bonsa">
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+        <span>Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ABOUT ME
+         ====================================================================== -->
+    <section class="about" id="about">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <div class="section-badge">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>About Me</span>
+          </div>
+          <h2 class="section-title">Professional Background &amp; <span class="gradient-text">Interests</span></h2>
+          <p class="section-subtitle">Dedicated to mastering the software engineering lifecycle and crafting modern web experiences.</p>
+        </div>
+
+        <div class="about-grid">
+          
+          <!-- Left Column: Profile Card & Quick Stats -->
+          <div class="about-card-left reveal">
+            <div class="about-avatar-wrapper">
+              <img src="assets/images/profile-bonsa.jpg" alt="Bonsa Ahmed" class="about-avatar-img" width="180" height="180" loading="lazy">
+            </div>
+            <h3 class="about-card-name">Bonsa Ahmed</h3>
+            <p class="about-card-role">&lt;IT Student &amp; Software Developer /&gt;</p>
+            <p style="color: var(--color-accent); font-size: 0.92rem; font-weight: 600; margin-bottom: 0.5rem;">
+              Department of Information Technology
+            </p>
+
+            <!-- Quick Academic Stats -->
+            <div class="about-quick-stats">
+              <div class="quick-stat-box">
+                <span class="stat-number">IT</span>
+                <span class="stat-label">Department</span>
+              </div>
+              <div class="quick-stat-box">
+                <span class="stat-number">3</span>
+                <span class="stat-label">Core Technologies</span>
+              </div>
+              <div class="quick-stat-box">
+                <span class="stat-number">Web &amp; SE</span>
+                <span class="stat-label">Core Interests</span>
+              </div>
+              <div class="quick-stat-box">
+                <span class="stat-number">Active</span>
+                <span class="stat-label">Projects Status</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Narrative Bio & Department Focus -->
+          <div class="about-text-content reveal">
+            <h3>Bridging Theory &amp; Practical Engineering</h3>
+            
+            <p class="about-bio">
+              I am an undergraduate student enrolled in the <strong>Department of Information Technology</strong>. From the very beginning of my academic journey, I discovered a profound enthusiasm for building applications from the ground up, combining logical problem-solving with intuitive user experiences.
+            </p>
+            
+            <p class="about-bio">
+              My core academic and professional interests center on <strong>Web Development</strong> and <strong>Software Engineering</strong>:
+            </p>
+
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.8rem;">
+              <li style="display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.98rem; color: var(--text-secondary);">
+                <i class="fa-solid fa-circle-check" style="color: var(--color-primary); margin-top: 0.3rem;"></i>
+                <span><strong>Web Development:</strong> Crafting responsive, accessible, and fast web pages utilizing modern <strong>HTML5</strong> and <strong>CSS3</strong> layouts (Flexbox, CSS Grid, media queries, and clean styling standards).</span>
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.98rem; color: var(--text-secondary);">
+                <i class="fa-solid fa-circle-check" style="color: var(--color-accent); margin-top: 0.3rem;"></i>
+                <span><strong>Software Engineering:</strong> Building a strong foundation in <strong>Java</strong>, including Object-Oriented Programming, data structures, and modular architecture.</span>
+              </li>
+            </ul>
+
+            <!-- Department Milestones & Education Timeline -->
+            <div class="education-timeline">
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <span class="timeline-date">CURRENT ACADEMIC FOCUS</span>
+                <h4 class="timeline-title">B.S. in Information Technology</h4>
+                <p class="timeline-institution">Department of Information Technology</p>
+                <p class="timeline-desc">Focusing on Software Construction, Web Systems Development, Object-Oriented Programming in Java, and Database Architecture.</p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <span class="timeline-date">PRACTICAL EXPERIENCE</span>
+                <h4 class="timeline-title">Hands-On Application Development</h4>
+                <p class="timeline-institution">Academic Labs &amp; Self-Directed Projects</p>
+                <p class="timeline-desc">Applying engineering principles to real-world projects: developing responsive web portals, modular command-line scripts, database interfaces, and automated workflows.</p>
+              </div>
+            </div>
+
+            <!-- Focus Badges -->
+            <div class="tech-pills-cloud" style="margin-top: 1.8rem;">
+              <span class="tech-chip"><i class="fa-solid fa-code"></i> Clean Code</span>
+              <span class="tech-chip"><i class="fa-solid fa-layer-group"></i> OOP in Java</span>
+              <span class="tech-chip"><i class="fa-solid fa-lightbulb"></i> Problem Solving</span>
+              <span class="tech-chip"><i class="fa-solid fa-palette"></i> Responsive CSS</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: SKILLS
+         ====================================================================== -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <div class="section-badge">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>Core Competencies</span>
+          </div>
+          <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">Proficiencies in my primary programming languages and web development technologies.</p>
+        </div>
+
+        <div class="skills-categories-grid">
+          
+          <!-- Skill Card 1: HTML & CSS (Web Development) -->
+          <div class="skill-category-card reveal">
+            <div class="category-header">
+              <div class="category-icon-box" style="background: rgba(249, 115, 22, 0.12); color: #f97316;">
+                <i class="fa-brands fa-html5"></i>
+              </div>
+              <div>
+                <h3 class="category-title">HTML5</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Semantic Markup &amp; Structure</p>
+              </div>
+            </div>
+
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-code" style="color: #f97316;"></i> Semantic HTML5 Tags</span>
+                  <span class="skill-pct">92%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="92%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-universal-access" style="color: #60a5fa;"></i> Accessibility (a11y)</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="88%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-table-cells" style="color: #34d399;"></i> Forms &amp; SEO Meta</span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="90%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-pills-cloud">
+              <span class="tech-chip">Semantic Tags</span>
+              <span class="tech-chip">Web Standards</span>
+              <span class="tech-chip">Audio/Video</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 2: CSS (Web Development Styling) -->
+          <div class="skill-category-card reveal">
+            <div class="category-header">
+              <div class="category-icon-box" style="background: rgba(6, 182, 212, 0.12); color: var(--color-accent);">
+                <i class="fa-brands fa-css3-alt"></i>
+              </div>
+              <div>
+                <h3 class="category-title">CSS3</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Modern Responsive Design</p>
+              </div>
+            </div>
+
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-mobile-screen-button" style="color: var(--color-accent);"></i> Flexbox &amp; CSS Grid</span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="90%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-sliders" style="color: #a78bfa;"></i> Responsive Media Queries</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="88%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-wand-magic-sparkles" style="color: #f43f5e;"></i> Animations &amp; Variables</span>
+                  <span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="85%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-pills-cloud">
+              <span class="tech-chip">Dark/Light Themes</span>
+              <span class="tech-chip">Glassmorphism</span>
+              <span class="tech-chip">Transitions</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 3: Java (Software Engineering) -->
+          <div class="skill-category-card reveal">
+            <div class="category-header">
+              <div class="category-icon-box" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
+                <i class="fa-brands fa-java"></i>
+              </div>
+              <div>
+                <h3 class="category-title">Java</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Object-Oriented Programming</p>
+              </div>
+            </div>
+
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-cubes" style="color: #ef4444;"></i> OOP Principles (Inheritance, Polymorphism)</span>
+                  <span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="85%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-sitemap" style="color: #fb923c;"></i> Data Structures &amp; Collections</span>
+                  <span class="skill-pct">82%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="82%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-header">
+                  <span class="skill-name-wrap"><i class="fa-solid fa-shield-virus" style="color: #10b981;"></i> Exception Handling &amp; File I/O</span>
+                  <span class="skill-pct">80%</span>
+                </div>
+                <div class="skill-progress-track">
+                  <div class="skill-progress-fill" data-level="80%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-pills-cloud">
+              <span class="tech-chip">JDK 17/21</span>
+              <span class="tech-chip">JUnit Testing</span>
+              <span class="tech-chip">Design Patterns</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: PROJECTS (CURRENT WORK)
+         ====================================================================== -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <div class="section-badge">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>Current Portfolio</span>
+          </div>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">A selection of four projects across web development, Java, and IT systems.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="projects-filters reveal">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="web">Web Applications</button>
+          <button class="filter-btn" data-filter="systems">Systems &amp; Security</button>
+          <button class="filter-btn" data-filter="cloud">Cloud &amp; DevOps</button>
+        </div>
+
+        <!-- Projects Grid Container -->
+        <div class="projects-grid">
+          
+          <!-- Project 1: Campus Network Traffic Analyzer (Python) -->
+          <article class="project-card reveal" data-category="systems">
+            <div class="project-thumbnail-wrapper">
+              <img src="assets/images/project-1.svg" alt="Campus Network Traffic Analyzer Preview" class="project-thumbnail-img" width="600" height="380">
+              <span class="project-badge">Python &amp; Systems</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Campus Network Traffic Analyzer</h3>
+              <p class="project-summary">
+                A Python packet capture and analysis utility developed to monitor bandwidth usage, inspect network headers, and detect unencrypted transmissions in university computer labs.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Scapy</span>
+                <span class="tech-tag">Wireshark</span>
+                <span class="tech-tag">Linux</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-secondary btn-card view-project-details" data-project="project-1">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Details</span>
+                </button>
+                <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-card">
+                  <i class="fa-brands fa-github"></i>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Student Portal & Course Dashboard (HTML, CSS) -->
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumbnail-wrapper">
+              <img src="assets/images/project-2.svg" alt="Student Portal Dashboard Preview" class="project-thumbnail-img" width="600" height="380">
+              <span class="project-badge">Web Development</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Student Portal &amp; Course Dashboard</h3>
+              <p class="project-summary">
+                A responsive institutional web portal engineered with semantic HTML5, custom CSS styling, and structured databases for course registrations, schedules, and attendance tracking.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">PostgreSQL</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-secondary btn-card view-project-details" data-project="project-2">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Details</span>
+                </button>
+                <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-card">
+                  <i class="fa-brands fa-github"></i>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Automated IT Infrastructure Backup Tool (Python) -->
+          <article class="project-card reveal" data-category="cloud">
+            <div class="project-thumbnail-wrapper">
+              <img src="assets/images/project-3.svg" alt="Cloud Backup Tool Architecture Preview" class="project-thumbnail-img" width="600" height="380">
+              <span class="project-badge">Python &amp; Cloud</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Cloud Infrastructure Auto-Backup Tool</h3>
+              <p class="project-summary">
+                Automated multi-threaded backup utility written in Python to archive lab server configurations and SQL database dumps to AWS S3 storage with AES-256 client-side encryption.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">AWS S3</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">Bash</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-secondary btn-card view-project-details" data-project="project-3">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Details</span>
+                </button>
+                <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-card">
+                  <i class="fa-brands fa-github"></i>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Java Enterprise Order Processing Engine -->
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumbnail-wrapper">
+              <img src="assets/images/project-4.svg" alt="Java Backend Architecture Preview" class="project-thumbnail-img" width="600" height="380">
+              <span class="project-badge">Java &amp; Web</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Java Order Processing Engine</h3>
+              <p class="project-summary">
+                An object-oriented software system built with Java and Spring, featuring inventory state management, secure endpoints, and a responsive HTML/CSS dashboard.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">REST API</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-secondary btn-card view-project-details" data-project="project-4">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Details</span>
+                </button>
+                <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-card">
+                  <i class="fa-brands fa-github"></i>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: FUTURE PROJECTS (NEW SECTION)
+         ====================================================================== -->
+    <section class="future-projects" id="future-projects">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <div class="section-badge">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Engineering Roadmap</span>
+          </div>
+          <h2 class="section-title">My <span class="gradient-text">Future Projects</span></h2>
+          <p class="section-subtitle">
+            Upcoming software engineering and web development initiatives currently in the research, architectural design, and prototyping pipeline.
+          </p>
+        </div>
+
+        <!-- Roadmap Overview Banner -->
+        <div class="future-roadmap-banner reveal">
+          <img src="assets/images/future-projects.svg" alt="Future Projects Engineering Roadmap" class="roadmap-banner-img">
+          <div class="roadmap-banner-text">
+            <h3>Forward-Looking Development Goals</h3>
+            <p>
+              As an Information Technology student, I am strengthening my foundation in <strong>Java</strong> and modern <strong>HTML/CSS</strong>. These future projects represent my learning goals in scalable software, automation, and web development.
+            </p>
+            <div class="tech-pills-cloud">
+              <span class="tech-chip"><i class="fa-solid fa-check"></i> Modular Java OOP Systems</span>
+              <span class="tech-chip"><i class="fa-solid fa-check"></i> Future Automation Concepts</span>
+              <span class="tech-chip"><i class="fa-solid fa-check"></i> High-Performance Web UI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Future Projects Grid -->
+        <div class="future-projects-grid">
+          
+          <!-- Future Project 1: Enterprise Campus Management System (Java + Web) -->
+          <div class="future-card reveal">
+            <div class="future-card-top">
+              <div class="future-icon-wrap" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
+                <i class="fa-brands fa-java"></i>
+              </div>
+              <span class="future-status-pill status-prototyping">Active Prototyping</span>
+            </div>
+
+            <h3 class="future-card-title">Enterprise Campus Academic Suite</h3>
+            <p class="future-card-desc">
+              A comprehensive institutional software platform engineered with Java to manage student course enrollments, automated GPA calculations, timetable scheduling algorithms, and faculty assignment grading.
+            </p>
+
+            <div class="future-objectives">
+              <h5>Key Engineering Goals:</h5>
+              <ul>
+                <li><i class="fa-solid fa-arrow-right"></i> Strict Model-View-Controller (MVC) architecture in Java.</li>
+                <li><i class="fa-solid fa-arrow-right"></i> Responsive, modern web interface crafted with HTML5 &amp; CSS3.</li>
+                <li><i class="fa-solid fa-arrow-right"></i> Relational database schema with ACID-compliant transactions.</li>
+              </ul>
+            </div>
+
+            <div class="project-tech-tags" style="margin-bottom: 1.2rem;">
+              <span class="tech-tag">Java (OOP)</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">MySQL</span>
+            </div>
+
+            <div class="future-progress-section">
+              <div class="progress-info">
+                <span>Phase: Core Architecture &amp; DB Schema</span>
+                <span>65% Complete</span>
+              </div>
+              <div class="skill-progress-track">
+                <div class="skill-progress-fill" style="width: 65%; background: linear-gradient(135deg, #ef4444, #f97316);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Future Project 2: AI-Powered Code & Study Assistant (Python + Web) -->
+          <div class="future-card reveal">
+            <div class="future-card-top">
+              <div class="future-icon-wrap" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8;">
+                <i class="fa-brands fa-python"></i>
+              </div>
+              <span class="future-status-pill status-planning">Architecture Design</span>
+            </div>
+
+            <h3 class="future-card-title">Intelligent Code Review &amp; Study Assistant</h3>
+            <p class="future-card-desc">
+              A web-based intelligent coding companion for IT students that analyzes Java and Python code snippets for syntax issues, structural improvements, and time-complexity optimizations.
+            </p>
+
+            <div class="future-objectives">
+              <h5>Key Engineering Goals:</h5>
+              <ul>
+                <li><i class="fa-solid fa-arrow-right"></i> Python backend service handling AST parsing and code analysis.</li>
+                <li><i class="fa-solid fa-arrow-right"></i> Interactive browser code editor built with clean HTML and CSS.</li>
+                <li><i class="fa-solid fa-arrow-right"></i> Automated quiz generator based on course lecture slides.</li>
+              </ul>
+            </div>
+
+            <div class="project-tech-tags" style="margin-bottom: 1.2rem;">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">REST API</span>
+            </div>
+
+            <div class="future-progress-section">
+              <div class="progress-info">
+                <span>Phase: Algorithm Design &amp; API Setup</span>
+                <span>40% Complete</span>
+              </div>
+              <div class="skill-progress-track">
+                <div class="skill-progress-fill" style="width: 40%; background: linear-gradient(135deg, #38bdf8, #818cf8);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Future Project 3: Responsive Cloud Portfolio CMS (HTML, CSS, Python) -->
+          <div class="future-card reveal">
+            <div class="future-card-top">
+              <div class="future-icon-wrap" style="background: rgba(6, 182, 212, 0.12); color: var(--color-accent);">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <span class="future-status-pill status-research">Research &amp; Wireframing</span>
+            </div>
+
+            <h3 class="future-card-title">Modular IT Content Platform &amp; Tech Blog</h3>
+            <p class="future-card-desc">
+              A lightweight, self-hosted web publishing platform designed for IT students to document technical tutorials, publish code walkthroughs, and benchmark system utilities.
+            </p>
+
+            <div class="future-objectives">
+              <h5>Key Engineering Goals:</h5>
+              <ul>
+                <li><i class="fa-solid fa-arrow-right"></i> Fast, themeable user interface engineered in HTML5 and CSS3.</li>
+                <li><i class="fa-solid fa-arrow-right"></i> Markdown file-based parser implemented in Python.</li>
+                <li><i class="fa-solid fa-arrow-right"></i> Zero-dependency lightweight design optimized for high performance.</li>
+              </ul>
+            </div>
+
+            <div class="project-tech-tags" style="margin-bottom: 1.2rem;">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3 Flexbox</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Markdown</span>
+            </div>
+
+            <div class="future-progress-section">
+              <div class="progress-info">
+                <span>Phase: Wireframing &amp; Styling Specs</span>
+                <span>30% Complete</span>
+              </div>
+              <div class="skill-progress-track">
+                <div class="skill-progress-fill" style="width: 30%; background: linear-gradient(135deg, #06b6d4, #10b981);"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: CONTACT
+         ====================================================================== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <div class="section-badge">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Get In Touch</span>
+          </div>
+          <h2 class="section-title">Connect with <span class="gradient-text">Bonsa Ahmed</span></h2>
+          <p class="section-subtitle">Interested in discussing web development projects, software engineering opportunities, or academic collaborations? Reach out anytime!</p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Left Column: Contact Cards -->
+          <div class="contact-info-panel reveal">
+            <!-- Email Card with 1-click copy -->
+            <div class="contact-card">
+              <div class="contact-icon-box">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Direct Email</h4>
+                <a href="mailto:bonm26119@gmail.com" class="contact-value">bonm26119@gmail.com</a>
+              </div>
+              <button class="copy-email-btn" id="copy-email-btn" type="button" title="Copy email address to clipboard">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <!-- University & Department Card -->
+            <div class="contact-card">
+              <div class="contact-icon-box" style="background: rgba(6, 182, 212, 0.12); color: var(--color-accent);">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Academic Department</h4>
+                <p class="contact-value">Department of Information Technology</p>
+              </div>
+            </div>
+
+            <!-- Core Interests Card -->
+            <div class="contact-card">
+              <div class="contact-icon-box" style="background: rgba(99, 102, 241, 0.12); color: var(--color-primary);">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Core Interests</h4>
+                <p class="contact-value">Web Development &amp; Software Engineering</p>
+              </div>
+            </div>
+
+            <!-- GitHub Card -->
+            <div class="contact-card">
+              <div class="contact-icon-box" style="background: rgba(16, 185, 129, 0.12); color: var(--color-success);">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div class="contact-details">
+                <h4>GitHub Repositories</h4>
+                <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="contact-value" style="color: var(--color-accent);">github.com/bonm26119-boop</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Interactive Contact Form -->
+          <div class="contact-form-panel reveal">
+            <form id="contact-form" novalidate>
+              
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name <span style="color: var(--color-danger);">*</span></label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Sarah Miller" required autocomplete="name">
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span style="color: var(--color-danger);">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="e.g. sarah@example.com" required autocomplete="email">
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject <span style="color: var(--color-danger);">*</span></label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Web Development Collaboration" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Your Message <span style="color: var(--color-danger);">*</span></label>
+                <textarea id="message" name="message" class="form-control" placeholder="Hi Bonsa, I would like to discuss..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="submit-btn" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Send Message to Bonsa</span>
+              </button>
+
+              <!-- Dynamic Feedback Alert -->
+              <div id="form-status-alert" class="form-status-alert" role="alert" aria-live="polite"></div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#home" class="footer-logo">
+        <span class="logo-tag">&lt;</span>
+        <span class="logo-name">Bonsa Ahmed</span>
+        <span class="logo-tag">/&gt;</span>
+      </a>
+      
+      <p class="footer-text">
+        <strong>Bonsa Ahmed</strong> • IT Student in the Department of Information Technology.<br>
+        Focused on Web Development &amp; Software Engineering with HTML, CSS &amp; Java.<br>
+        &copy; 2026 Bonsa Ahmed. All Rights Reserved.
+      </p>
+
+      <div class="social-links-list">
+        <a href="https://github.com/bonm26119-boop" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:bonm26119@gmail.com" class="social-icon-btn" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROJECT PREVIEW MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close project preview dialog">&times;</button>
+      <div class="modal-body">
+        <img src="" alt="Project Preview" id="modal-img" class="modal-preview-img">
+        <span class="modal-badge" id="modal-badge">Category</span>
+        <h3 class="modal-title" id="modal-title">Project Title</h3>
+        <p class="modal-desc" id="modal-desc">Project comprehensive description goes here.</p>
+        
+        <div class="modal-highlights">
+          <h4>Key Technical Highlights:</h4>
+          <ul id="modal-highlights-list"></ul>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.6rem;">Technologies Applied:</h4>
+          <div class="project-tech-tags" id="modal-tech-tags"></div>
+        </div>
+
+        <div class="project-actions" style="margin-top: 1.5rem;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-card" id="modal-demo-btn">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>Live Demonstration</span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm btn-card" id="modal-github-btn">
+            <i class="fa-brands fa-github"></i>
+            <span>View Source Code</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-To-Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Scroll back to top of page" title="Scroll to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript Main Controller -->
+  <script src="script.js"></script>
+</body>
+</html>

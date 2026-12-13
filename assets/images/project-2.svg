@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#p2Bg)" rx="12"/>
+
+  <!-- Portal Dashboard Window Mockup -->
+  <rect x="40" y="30" width="520" height="320" rx="12" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+  <rect x="40" y="30" width="520" height="40" rx="12" fill="#1f2937"/>
+  <circle cx="65" cy="50" r="5" fill="#ef4444"/>
+  <circle cx="80" cy="50" r="5" fill="#f59e0b"/>
+  <circle cx="95" cy="50" r="5" fill="#10b981"/>
+  <text x="300" y="55" fill="#9ca3af" font-family="'Fira Code', monospace" font-size="11" text-anchor="middle">StudentPortal_v2.4 - Dashboard &amp; Analytics</text>
+
+  <!-- Left Sidebar Navigation -->
+  <rect x="40" y="70" width="110" height="280" fill="#0f172a"/>
+  <rect x="55" y="90" width="80" height="24" rx="4" fill="url(#indigoGrad)"/>
+  <text x="65" y="106" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="600">Overview</text>
+  <text x="65" y="140" fill="#9ca3af" font-family="sans-serif" font-size="10">Attendance</text>
+  <text x="65" y="170" fill="#9ca3af" font-family="sans-serif" font-size="10">Courses</text>
+  <text x="65" y="200" fill="#9ca3af" font-family="sans-serif" font-size="10">Grades</text>
+  <text x="65" y="230" fill="#9ca3af" font-family="sans-serif" font-size="10">Reports</text>
+
+  <!-- Main Content Dashboard Cards -->
+  <!-- Stat Card 1 -->
+  <rect x="170" y="90" width="115" height="65" rx="8" fill="#1f2937" stroke="#374151"/>
+  <text x="182" y="110" fill="#9ca3af" font-family="sans-serif" font-size="9">ATTENDANCE RATE</text>
+  <text x="182" y="138" fill="#10b981" font-family="sans-serif" font-size="18" font-weight="bold">96.4%</text>
+
+  <!-- Stat Card 2 -->
+  <rect x="300" y="90" width="115" height="65" rx="8" fill="#1f2937" stroke="#374151"/>
+  <text x="312" y="110" fill="#9ca3af" font-family="sans-serif" font-size="9">ENROLLED STUDENTS</text>
+  <text x="312" y="138" fill="#60a5fa" font-family="sans-serif" font-size="18" font-weight="bold">1,420</text>
+
+  <!-- Stat Card 3 -->
+  <rect x="430" y="90" width="115" height="65" rx="8" fill="#1f2937" stroke="#374151"/>
+  <text x="442" y="110" fill="#9ca3af" font-family="sans-serif" font-size="9">ACTIVE SESSIONS</text>
+  <text x="442" y="138" fill="#a78bfa" font-family="sans-serif" font-size="18" font-weight="bold">38</text>
+
+  <!-- Attendance Table Mockup -->
+  <rect x="170" y="170" width="375" height="160" rx="8" fill="#1f2937" stroke="#374151"/>
+  <rect x="170" y="170" width="375" height="28" rx="8" fill="#111827"/>
+  <text x="185" y="188" fill="#d1d5db" font-family="sans-serif" font-size="10" font-weight="600">Recent Attendance Logs</text>
+  <text x="480" y="188" fill="#60a5fa" font-family="sans-serif" font-size="9">Export CSV</text>
+
+  <!-- Table Row 1 -->
+  <circle cx="195" cy="220" r="12" fill="#3b82f6"/>
+  <text x="195" y="224" fill="#ffffff" font-family="sans-serif" font-size="9" text-anchor="middle">JD</text>
+  <text x="220" y="223" fill="#f3f4f6" font-family="sans-serif" font-size="11">John Doe - CS302</text>
+  <rect x="460" y="211" width="65" height="18" rx="9" fill="#065f46"/>
+  <text x="492" y="224" fill="#6ee7b7" font-family="sans-serif" font-size="9" text-anchor="middle">Present</text>
+
+  <!-- Table Row 2 -->
+  <circle cx="195" cy="255" r="12" fill="#ec4899"/>
+  <text x="195" y="259" fill="#ffffff" font-family="sans-serif" font-size="9" text-anchor="middle">SM</text>
+  <text x="220" y="258" fill="#f3f4f6" font-family="sans-serif" font-size="11">Sarah Miller - IT410</text>
+  <rect x="460" y="246" width="65" height="18" rx="9" fill="#065f46"/>
+  <text x="492" y="259" fill="#6ee7b7" font-family="sans-serif" font-size="9" text-anchor="middle">Present</text>
+
+  <!-- Table Row 3 -->
+  <circle cx="195" cy="290" r="12" fill="#f59e0b"/>
+  <text x="195" y="294" fill="#ffffff" font-family="sans-serif" font-size="9" text-anchor="middle">EW</text>
+  <text x="220" y="293" fill="#f3f4f6" font-family="sans-serif" font-size="11">Evan Wright - NET201</text>
+  <rect x="460" y="281" width="65" height="18" rx="9" fill="#78350f"/>
+  <text x="492" y="294" fill="#fcd34d" font-family="sans-serif" font-size="9" text-anchor="middle">Excused</text>
+</svg>

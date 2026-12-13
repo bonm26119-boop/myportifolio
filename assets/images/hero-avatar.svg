@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Background -->
+  <circle cx="250" cy="250" r="190" fill="url(#bgGrad)" filter="url(#glow)"/>
+  
+  <!-- Outer Rotating-style Tech Rings -->
+  <circle cx="250" cy="250" r="210" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="12 14" opacity="0.4"/>
+  <circle cx="250" cy="250" r="230" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 18" opacity="0.3"/>
+
+  <!-- Main Terminal Card -->
+  <rect x="75" y="90" width="350" height="300" rx="18" fill="url(#cardGrad)" stroke="#334155" stroke-width="2"/>
+  
+  <!-- Terminal Header Bar -->
+  <path d="M 75 108 A 18 18 0 0 1 93 90 L 407 90 A 18 18 0 0 1 425 108 L 425 130 L 75 130 Z" fill="#1e293b"/>
+  <circle cx="102" cy="110" r="6" fill="#ef4444"/>
+  <circle cx="122" cy="110" r="6" fill="#f59e0b"/>
+  <circle cx="142" cy="110" r="6" fill="#10b981"/>
+  <text x="250" y="115" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="12" text-anchor="middle">terminal@bonsa-portfolio:~$</text>
+
+  <!-- Code / Terminal Content -->
+  <text x="105" y="165" fill="#06b6d4" font-family="'Fira Code', monospace" font-size="14" font-weight="600">&gt; whoami</text>
+  <text x="105" y="195" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13">name: <tspan fill="#a5b4fc">"Bonsa Ahmed"</tspan></text>
+  <text x="105" y="220" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13">dept: <tspan fill="#67e8f9">"Information Technology"</tspan></text>
+  <text x="105" y="245" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13">interests: <tspan fill="#fbcfe8">["Web Dev", "Software Eng"]</tspan></text>
+  <text x="105" y="270" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13">coreSkills: <tspan fill="#86efac">["HTML", "CSS", "Java", "Python"]</tspan></text>
+  
+  <text x="105" y="310" fill="#06b6d4" font-family="'Fira Code', monospace" font-size="14" font-weight="600">&gt; execute futureProjects.plan()</text>
+  <rect x="105" y="330" width="280" height="10" rx="5" fill="#334155"/>
+  <rect x="105" y="330" width="245" height="10" rx="5" fill="url(#accentGrad)"/>
+  <text x="105" y="360" fill="#a1a1aa" font-family="'Fira Code', monospace" font-size="12">Innovating with Java &amp; Python ⚡</text>
+
+  <!-- Floating Tech Badge 1 (Python) -->
+  <g transform="translate(40, 200)">
+    <rect width="70" height="34" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="35" y="22" fill="#c7d2fe" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Python</text>
+  </g>
+
+  <!-- Floating Tech Badge 2 (Java) -->
+  <g transform="translate(390, 160)">
+    <rect width="65" height="34" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="32" y="22" fill="#fecaca" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Java</text>
+  </g>
+
+  <!-- Floating Tech Badge 3 (HTML & CSS) -->
+  <g transform="translate(365, 320)">
+    <rect width="85" height="34" rx="8" fill="#082f49" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="42" y="22" fill="#bae6fd" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HTML &amp; CSS</text>
+  </g>
+</svg>

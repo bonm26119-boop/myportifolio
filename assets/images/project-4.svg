@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#p4Bg)" rx="12"/>
+
+  <!-- API Terminal / Documentation Frame -->
+  <rect x="40" y="30" width="520" height="320" rx="10" fill="#111827" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="40" y="30" width="520" height="36" rx="10" fill="#1e293b"/>
+  <circle cx="65" cy="48" r="5" fill="#ef4444"/>
+  <circle cx="80" cy="48" r="5" fill="#f59e0b"/>
+  <circle cx="95" cy="48" r="5" fill="#10b981"/>
+  <text x="300" y="52" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="11" text-anchor="middle">Swagger / OpenAPI 3.0 - Store Microservice</text>
+
+  <!-- Endpoint 1 (GET /api/v1/products) -->
+  <rect x="60" y="80" width="480" height="42" rx="6" fill="#0f172a" stroke="#334155"/>
+  <rect x="70" y="88" width="50" height="26" rx="4" fill="#2563eb"/>
+  <text x="95" y="105" fill="#ffffff" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" text-anchor="middle">GET</text>
+  <text x="135" y="106" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="12">/api/v1/products?limit=20&amp;category=tech</text>
+  <rect x="470" y="90" width="60" height="22" rx="4" fill="#064e3b"/>
+  <text x="500" y="105" fill="#34d399" font-family="'Fira Code', monospace" font-size="10" font-weight="bold" text-anchor="middle">200 OK</text>
+
+  <!-- Endpoint 2 (POST /api/v1/checkout) -->
+  <rect x="60" y="132" width="480" height="42" rx="6" fill="#0f172a" stroke="#334155"/>
+  <rect x="70" y="140" width="50" height="26" rx="4" fill="url(#emeraldGrad)"/>
+  <text x="95" y="157" fill="#ffffff" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" text-anchor="middle">POST</text>
+  <text x="135" y="158" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="12">/api/v1/orders/checkout</text>
+  <rect x="470" y="142" width="60" height="22" rx="4" fill="#1e3a8a"/>
+  <text x="500" y="157" fill="#60a5fa" font-family="'Fira Code', monospace" font-size="10" font-weight="bold" text-anchor="middle">201 CRT</text>
+
+  <!-- Endpoint 3 (AUTH /api/v1/auth/jwt) -->
+  <rect x="60" y="184" width="480" height="42" rx="6" fill="#0f172a" stroke="#334155"/>
+  <rect x="70" y="192" width="50" height="26" rx="4" fill="#7c3aed"/>
+  <text x="95" y="209" fill="#ffffff" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" text-anchor="middle">AUTH</text>
+  <text x="135" y="210" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="12">/api/v1/auth/verify-token (Bearer JWT)</text>
+  <rect x="470" y="194" width="60" height="22" rx="4" fill="#064e3b"/>
+  <text x="500" y="209" fill="#34d399" font-family="'Fira Code', monospace" font-size="10" font-weight="bold" text-anchor="middle">VALID</text>
+
+  <!-- Response JSON Payload Preview Box -->
+  <rect x="60" y="238" width="480" height="98" rx="6" fill="#090d16" stroke="#1e293b"/>
+  <text x="75" y="258" fill="#a5b4fc" font-family="'Fira Code', monospace" font-size="11">{</text>
+  <text x="95" y="276" fill="#93c5fd" font-family="'Fira Code', monospace" font-size="11">"status": <tspan fill="#86efac">"success"</tspan>, "itemsProcessed": <tspan fill="#f59e0b">3</tspan>, "currency": <tspan fill="#86efac">"USD"</tspan>,</text>
+  <text x="95" y="295" fill="#93c5fd" font-family="'Fira Code', monospace" font-size="11">"stripePaymentIntentId": <tspan fill="#86efac">"pi_3N4Zk82eZvKYlo2C"</tspan>,</text>
+  <text x="95" y="314" fill="#93c5fd" font-family="'Fira Code', monospace" font-size="11">"latency": <tspan fill="#86efac">"38ms"</tspan>, "dockerCluster": <tspan fill="#86efac">"node-us-east-1"</tspan></text>
+  <text x="75" y="328" fill="#a5b4fc" font-family="'Fira Code', monospace" font-size="11">}</text>
+</svg>
