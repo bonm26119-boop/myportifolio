@@ -10,11 +10,18 @@
  * ==============================================================================
  */
 
+const SUPABASE_URL = 'https://zjsmalwbvrckzzlvexiv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_txcZh_gFOD77ilTRfdFVRw_tOPJtlKa';
+let supabaseClient;
+let revealObserver;
+let scene2DFallbackStarted = false;
+
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
-  initSceneBackground();
+  initSceneFallbackGuard();
   initHeroTilt();
+  initCardTiltDelegation();
   initNavbar();
   initTypewriter();
   initScrollAnimations();
@@ -24,7 +31,44 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initClipboardCopy();
   initBackToTop();
+  loadPortfolioData();
 });
+
+function startScene2DFallback() {
+  if (scene2DFallbackStarted) return;
+  if (window.__scene3dState === 'active') return;
+
+  const canvas3d = document.getElementById('scene-3d-canvas');
+  const canvas2d = document.getElementById('scene-canvas');
+  if (!canvas2d) return;
+
+  scene2DFallbackStarted = true;
+  window.__scene3dState = 'fallback';
+  if (canvas3d) canvas3d.hidden = true;
+  canvas2d.hidden = false;
+  initSceneBackground();
+}
+
+window.startScene2DFallback = startScene2DFallback;
+
+function initSceneFallbackGuard() {
+  const scene3dScript = document.getElementById('scene3d-script');
+  if (!scene3dScript) {
+    startScene2DFallback();
+    return;
+  }
+
+  scene3dScript.addEventListener('error', () => {
+    startScene2DFallback();
+  }, { once: true });
+
+  // Safety net only if the module script never even began executing
+  window.setTimeout(() => {
+    if (!window.__scene3dState) {
+      startScene2DFallback();
+    }
+  }, 1500);
+}
 
 function initHeroTilt() {
   const stage = document.getElementById('hero-portrait-stage');
@@ -44,6 +88,106 @@ function initHeroTilt() {
   stage.addEventListener('pointerleave', () => {
     portrait.style.setProperty('--photo-tilt-x', '0deg');
     portrait.style.setProperty('--photo-tilt-y', '0deg');
+  });
+}
+
+function initCardTiltDelegation() {
+  const grids = [
+    { container: document.querySelector('.projects-grid'), cardSelector: '.project-card' },
+    { container: document.querySelector('.skills-categories-grid'), cardSelector: '.skill-category-card' },
+    { container: document.querySelector('.future-projects-grid'), cardSelector: '.future-card' }
+  ].filter((entry) => Boolean(entry.container));
+
+  if (!grids.length) return;
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+  const MAX_TILT_DEG = 4;
+
+  function resetCard(card) {
+    if (!card) return;
+    card.classList.remove('is-tilting');
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+  }
+
+  function clearAllTilts() {
+    grids.forEach(({ container, cardSelector }) => {
+      container.querySelectorAll(`${cardSelector}.is-tilting`).forEach(resetCard);
+    });
+  }
+
+  grids.forEach(({ container, cardSelector }) => {
+    let activeCard = null;
+
+    container.addEventListener('pointermove', (event) => {
+      if (reducedMotionQuery.matches || coarsePointerQuery.matches || event.pointerType === 'touch') {
+        if (activeCard) {
+          resetCard(activeCard);
+          activeCard = null;
+        }
+        return;
+      }
+
+      const card = event.target.closest(cardSelector);
+      if (!card || !container.contains(card)) {
+        if (activeCard) {
+          resetCard(activeCard);
+          activeCard = null;
+        }
+        return;
+      }
+
+      // Avoid interfering with hidden cards or in-progress .reveal entrance transitions
+      if (card.classList.contains('hide') || (card.classList.contains('reveal') && !card.classList.contains('active'))) {
+        if (activeCard) {
+          resetCard(activeCard);
+          activeCard = null;
+        }
+        return;
+      }
+
+      if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+      }
+      activeCard = card;
+
+      const bounds = card.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+
+      const percentX = (event.clientX - bounds.left) / bounds.width;
+      const percentY = (event.clientY - bounds.top) / bounds.height;
+      const tiltX = (0.5 - percentY) * 2 * MAX_TILT_DEG;
+      const tiltY = (percentX - 0.5) * 2 * MAX_TILT_DEG;
+
+      card.classList.add('is-tilting');
+      card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+      card.style.setProperty('--glow-x', `${(percentX * 100).toFixed(1)}%`);
+      card.style.setProperty('--glow-y', `${(percentY * 100).toFixed(1)}%`);
+    });
+
+    container.addEventListener('pointerout', (event) => {
+      if (!activeCard) return;
+      const related = event.relatedTarget;
+      if (related && activeCard.contains(related)) return;
+      resetCard(activeCard);
+      activeCard = null;
+    });
+
+    container.addEventListener('pointerleave', () => {
+      if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
+      }
+    });
+  });
+
+  reducedMotionQuery.addEventListener('change', (event) => {
+    if (event.matches) clearAllTilts();
+  });
+  coarsePointerQuery.addEventListener('change', (event) => {
+    if (event.matches) clearAllTilts();
   });
 }
 
@@ -352,7 +496,7 @@ function initScrollAnimations() {
     rootMargin: '0px 0px -50px 0px'
   };
 
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
@@ -364,6 +508,11 @@ function initScrollAnimations() {
   revealElements.forEach(el => revealObserver.observe(el));
 }
 
+function observeRevealElements(container) {
+  if (!revealObserver) return;
+  container.querySelectorAll('.reveal:not(.active)').forEach(element => revealObserver.observe(element));
+}
+
 /* --------------------------------------------------------------------------
    6. ANIMATED SKILLS PROGRESS BARS
    -------------------------------------------------------------------------- */
@@ -371,13 +520,12 @@ function initSkillsProgress() {
   const skillSection = document.getElementById('skills');
   if (!skillSection) return;
 
-  const progressFills = document.querySelectorAll('.skill-progress-fill');
-
   const skillsObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        progressFills.forEach(fill => {
-          const targetWidth = fill.getAttribute('data-level') || '80%';
+        skillSection.dataset.skillsVisible = 'true';
+        skillSection.querySelectorAll('.skill-progress-fill[data-level]').forEach(fill => {
+          const targetWidth = fill.getAttribute('data-level');
           fill.style.width = targetWidth;
         });
         observer.unobserve(entry.target);
@@ -393,9 +541,8 @@ function initSkillsProgress() {
    -------------------------------------------------------------------------- */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  if (!filterBtns.length || !projectCards.length) return;
+  const projectGrid = document.querySelector('.projects-grid');
+  if (!filterBtns.length || !projectGrid) return;
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -405,7 +552,7 @@ function initProjectFilters() {
 
       const filterValue = btn.getAttribute('data-filter');
 
-      projectCards.forEach(card => {
+      projectGrid.querySelectorAll('.project-card').forEach(card => {
         const cardCategory = card.getAttribute('data-category');
         if (filterValue === 'all' || cardCategory === filterValue) {
           card.classList.remove('hide');
@@ -421,8 +568,7 @@ function initProjectFilters() {
 /* --------------------------------------------------------------------------
    8. PROJECT DETAILS MODAL
    -------------------------------------------------------------------------- */
-// Project details database for modals
-const projectData = {
+const projectData = Object.assign(Object.create(null), {
   'project-1': {
     title: 'Campus Network Traffic Analyzer',
     badge: 'Python & Network Systems',
@@ -482,29 +628,27 @@ const projectData = {
     techStack: ['Java', 'Spring Boot', 'HTML5', 'CSS3', 'MySQL', 'Docker'],
     liveUrl: '#',
     githubUrl: 'https://github.com/bonm26119-boop'
-  },
-};
+  }
+});
 
 function initProjectModals() {
   const modalOverlay = document.getElementById('project-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
-  const detailButtons = document.querySelectorAll('.view-project-details');
+  const projectGrid = document.querySelector('.projects-grid');
 
-  if (!modalOverlay) return;
+  if (!modalOverlay || !projectGrid) return;
 
-  // Open modal on click
-  detailButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const projectId = btn.getAttribute('data-project');
-      const data = projectData[projectId];
+  projectGrid.addEventListener('click', (event) => {
+    const detailButton = event.target.closest('.view-project-details');
+    if (!detailButton || !projectGrid.contains(detailButton)) return;
 
-      if (data) {
-        populateModal(data);
-        modalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Prevent background scrolling
-      }
-    });
+    event.preventDefault();
+    const data = projectData[detailButton.getAttribute('data-project')];
+    if (!data) return;
+
+    populateModal(data);
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
   });
 
   // Close modal function
@@ -532,6 +676,292 @@ function initProjectModals() {
   });
 }
 
+async function loadPortfolioData() {
+  const sections = [
+    { table: 'projects', selector: '#projects', render: renderProjects },
+    { table: 'future_projects', selector: '#future-projects', render: renderFutureProjects },
+    { table: 'skills', selector: '#skills', render: renderSkills }
+  ];
+
+  await Promise.all(sections.map(async (section) => {
+    try {
+      const { data, error } = await getSupabaseClient()
+        .from(section.table)
+        .select('*')
+        .order('id', { ascending: true });
+
+      if (error) throw error;
+      if (!data || !data.length) throw new Error(`The ${section.table} table returned no rows.`);
+      section.render(data);
+    } catch (error) {
+      console.error(`Unable to load ${section.table} from Supabase.`, error);
+      showDataLoadWarning(section.selector);
+    }
+  }));
+}
+
+function getSupabaseClient() {
+  if (!supabaseClient) {
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      throw new Error('Supabase client library did not load.');
+    }
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  }
+  return supabaseClient;
+}
+
+function showDataLoadWarning(sectionSelector) {
+  const section = document.querySelector(sectionSelector);
+  const header = section && section.querySelector('.section-header');
+  if (!header || section.querySelector('.data-load-warning')) return;
+
+  const warning = document.createElement('p');
+  warning.className = 'form-status-alert error data-load-warning';
+  warning.setAttribute('role', 'alert');
+  warning.textContent = 'Live data could not be loaded. Showing the included portfolio content instead.';
+  header.after(warning);
+}
+
+function createTextElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  if (text !== undefined && text !== null) element.textContent = text;
+  return element;
+}
+
+function createIcon(className) {
+  const icon = document.createElement('i');
+  icon.className = className;
+  icon.setAttribute('aria-hidden', 'true');
+  return icon;
+}
+
+function safeResourceUrl(value) {
+  try {
+    const url = new URL(value, window.location.href);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '#';
+  } catch {
+    return '#';
+  }
+}
+
+function appendTags(container, values, className) {
+  (Array.isArray(values) ? values : []).forEach((value) => {
+    container.appendChild(createTextElement('span', className, value));
+  });
+}
+
+function renderProjects(rows) {
+  const grid = document.querySelector('#projects .projects-grid');
+  if (!grid) return;
+
+  grid.replaceChildren();
+  rows.forEach((row) => {
+    projectData[row.slug] = {
+      title: row.details_title,
+      badge: row.details_badge,
+      image: safeResourceUrl(row.image_path),
+      description: row.details_description,
+      highlights: row.highlights,
+      techStack: row.details_technologies,
+      liveUrl: safeResourceUrl(row.live_url),
+      githubUrl: safeResourceUrl(row.github_url)
+    };
+
+    const card = createTextElement('article', 'project-card reveal');
+    card.dataset.category = row.category;
+    const thumbnail = createTextElement('div', 'project-thumbnail-wrapper');
+    const image = createTextElement('img', 'project-thumbnail-img');
+    image.src = safeResourceUrl(row.image_path);
+    image.alt = `${row.title} Preview`;
+    image.width = 600;
+    image.height = 380;
+    thumbnail.append(image, createTextElement('span', 'project-badge', row.badge));
+
+    const body = createTextElement('div', 'project-card-body');
+    body.append(
+      createTextElement('h3', 'project-title', row.title),
+      createTextElement('p', 'project-summary', row.summary)
+    );
+    const tags = createTextElement('div', 'project-tech-tags');
+    appendTags(tags, row.technologies, 'tech-tag');
+    const actions = createTextElement('div', 'project-actions');
+    const detailsButton = createTextElement('button', 'btn btn-sm btn-secondary btn-card view-project-details');
+    detailsButton.type = 'button';
+    detailsButton.dataset.project = row.slug;
+    detailsButton.append(createIcon('fa-solid fa-circle-info'), createTextElement('span', '', 'Details'));
+
+    const codeLink = createTextElement('a', 'btn btn-sm btn-outline btn-card');
+    codeLink.href = safeResourceUrl(row.github_url);
+    codeLink.target = '_blank';
+    codeLink.rel = 'noopener noreferrer';
+    codeLink.append(createIcon('fa-brands fa-github'), createTextElement('span', '', 'Code'));
+
+    actions.append(detailsButton, codeLink);
+    body.append(tags, actions);
+    card.append(thumbnail, body);
+    const activeFilter = document.querySelector('.filter-btn.active');
+    if (activeFilter && activeFilter.dataset.filter !== 'all' && activeFilter.dataset.filter !== row.category) {
+      card.classList.add('hide');
+    }
+    grid.appendChild(card);
+  });
+  observeRevealElements(grid);
+}
+
+function renderSkills(rows) {
+  const grid = document.querySelector('#skills .skills-categories-grid');
+  if (!grid) return;
+
+  const categoryVisuals = {
+    HTML5: { icon: 'fa-brands fa-html5', background: 'rgba(249, 115, 22, 0.12)', color: '#f97316' },
+    CSS3: { icon: 'fa-brands fa-css3-alt', background: 'rgba(6, 182, 212, 0.12)', color: '#06b6d4' },
+    Java: { icon: 'fa-brands fa-java', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444' }
+  };
+  const categories = new Map();
+  rows.forEach((row) => {
+    if (!categories.has(row.category)) categories.set(row.category, []);
+    categories.get(row.category).push(row);
+  });
+
+  grid.replaceChildren();
+  categories.forEach((skills, category) => {
+    const visual = categoryVisuals[category] || {
+      icon: 'fa-solid fa-code',
+      background: 'rgba(99, 102, 241, 0.12)',
+      color: '#6366f1'
+    };
+    const card = createTextElement('div', 'skill-category-card reveal');
+    const header = createTextElement('div', 'category-header');
+    const iconBox = createTextElement('div', 'category-icon-box');
+    iconBox.style.background = visual.background;
+    iconBox.style.color = visual.color;
+    iconBox.appendChild(createIcon(visual.icon));
+    const heading = document.createElement('div');
+    heading.append(
+      createTextElement('h3', 'category-title', category),
+      createTextElement('p', '', skills[0].category_description)
+    );
+    heading.lastChild.style.fontSize = '0.8rem';
+    heading.lastChild.style.color = 'var(--text-muted)';
+    header.append(iconBox, heading);
+
+    const skillList = createTextElement('div', 'skills-list');
+    skills.forEach((skill) => {
+      const percent = Math.max(0, Math.min(100, Number(skill.proficiency_percent) || 0));
+      const item = createTextElement('div', 'skill-item');
+      const itemHeader = createTextElement('div', 'skill-item-header');
+      const name = createTextElement('span', 'skill-name-wrap', skill.skill_name);
+      const percentage = createTextElement('span', 'skill-pct', `${percent}%`);
+      itemHeader.append(name, percentage);
+
+      const track = createTextElement('div', 'skill-progress-track');
+      const fill = createTextElement('div', 'skill-progress-fill');
+      fill.dataset.level = `${percent}%`;
+      track.appendChild(fill);
+      item.append(itemHeader, track);
+      skillList.appendChild(item);
+    });
+    if (document.getElementById('skills').dataset.skillsVisible === 'true') {
+      skillList.querySelectorAll('.skill-progress-fill[data-level]').forEach((fill) => {
+        fill.style.width = fill.dataset.level;
+      });
+    }
+
+    const techPills = createTextElement('div', 'tech-pills-cloud');
+    appendTags(techPills, skills[0].tech_tags, 'tech-chip');
+    card.append(header, skillList, techPills);
+    grid.appendChild(card);
+  });
+  observeRevealElements(grid);
+}
+
+function renderFutureProjects(rows) {
+  const grid = document.querySelector('#future-projects .future-projects-grid');
+  if (!grid) return;
+
+  const visuals = {
+    'enterprise-campus-academic-suite': {
+      icon: 'fa-brands fa-java',
+      background: 'rgba(239, 68, 68, 0.12)',
+      color: '#ef4444',
+      statusClass: 'status-prototyping',
+      gradient: 'linear-gradient(135deg, #ef4444, #f97316)'
+    },
+    'intelligent-code-review-study-assistant': {
+      icon: 'fa-brands fa-python',
+      background: 'rgba(56, 189, 248, 0.12)',
+      color: '#38bdf8',
+      statusClass: 'status-planning',
+      gradient: 'linear-gradient(135deg, #38bdf8, #818cf8)'
+    },
+    'modular-it-content-platform-tech-blog': {
+      icon: 'fa-solid fa-globe',
+      background: 'rgba(6, 182, 212, 0.12)',
+      color: '#06b6d4',
+      statusClass: 'status-research',
+      gradient: 'linear-gradient(135deg, #06b6d4, #10b981)'
+    }
+  };
+
+  grid.replaceChildren();
+  rows.forEach((row) => {
+    const visual = visuals[row.slug] || {
+      icon: 'fa-solid fa-code',
+      background: 'rgba(99, 102, 241, 0.12)',
+      color: '#6366f1',
+      statusClass: 'status-planning',
+      gradient: 'var(--gradient-primary)'
+    };
+    const percent = Math.max(0, Math.min(100, Number(row.progress_percent) || 0));
+    const card = createTextElement('div', 'future-card reveal');
+    const top = createTextElement('div', 'future-card-top');
+    const iconWrap = createTextElement('div', 'future-icon-wrap');
+    iconWrap.style.background = visual.background;
+    iconWrap.style.color = visual.color;
+    iconWrap.appendChild(createIcon(visual.icon));
+    top.append(iconWrap, createTextElement('span', `future-status-pill ${visual.statusClass}`, row.status));
+
+    const objectives = createTextElement('div', 'future-objectives');
+    const objectiveTitle = createTextElement('h5', '', 'Key Engineering Goals:');
+    const objectiveList = document.createElement('ul');
+    (Array.isArray(row.objectives) ? row.objectives : []).forEach((objective) => {
+      const item = document.createElement('li');
+      item.append(createIcon('fa-solid fa-arrow-right'), document.createTextNode(` ${objective}`));
+      objectiveList.appendChild(item);
+    });
+    objectives.append(objectiveTitle, objectiveList);
+
+    const techTags = createTextElement('div', 'project-tech-tags');
+    techTags.style.marginBottom = '1.2rem';
+    appendTags(techTags, row.technologies, 'tech-tag');
+
+    const progressSection = createTextElement('div', 'future-progress-section');
+    const progressInfo = createTextElement('div', 'progress-info');
+    progressInfo.append(
+      createTextElement('span', '', `Phase: ${row.phase}`),
+      createTextElement('span', '', `${percent}% Complete`)
+    );
+    const track = createTextElement('div', 'skill-progress-track');
+    const fill = createTextElement('div', 'skill-progress-fill');
+    fill.style.width = `${percent}%`;
+    fill.style.background = visual.gradient;
+    track.appendChild(fill);
+    progressSection.append(progressInfo, track);
+
+    card.append(
+      top,
+      createTextElement('h3', 'future-card-title', row.title),
+      createTextElement('p', 'future-card-desc', row.description),
+      objectives,
+      techTags,
+      progressSection
+    );
+    grid.appendChild(card);
+  });
+  observeRevealElements(grid);
+}
+
 function populateModal(data) {
   document.getElementById('modal-img').src = data.image;
   document.getElementById('modal-img').alt = data.title;
@@ -541,22 +971,17 @@ function populateModal(data) {
   
   // Highlights list
   const highlightsContainer = document.getElementById('modal-highlights-list');
-  highlightsContainer.innerHTML = '';
+  highlightsContainer.replaceChildren();
   data.highlights.forEach(highlight => {
     const li = document.createElement('li');
-    li.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${highlight}</span>`;
+    li.append(createIcon('fa-solid fa-circle-check'), createTextElement('span', '', highlight));
     highlightsContainer.appendChild(li);
   });
 
   // Tech tags
   const tagsContainer = document.getElementById('modal-tech-tags');
-  tagsContainer.innerHTML = '';
-  data.techStack.forEach(tech => {
-    const span = document.createElement('span');
-    span.className = 'tech-tag';
-    span.textContent = tech;
-    tagsContainer.appendChild(span);
-  });
+  tagsContainer.replaceChildren();
+  appendTags(tagsContainer, data.techStack, 'tech-tag');
 
   // Links
   document.getElementById('modal-demo-btn').href = data.liveUrl;
@@ -573,7 +998,7 @@ function initContactForm() {
 
   if (!contactForm || !alertBox || !submitBtn) return;
 
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // Gather form field values
@@ -584,34 +1009,38 @@ function initContactForm() {
 
     // Basic Validation
     if (!name || !email || !subject || !message) {
-      showAlert(alertBox, 'error', '<i class="fa-solid fa-triangle-exclamation"></i> Please fill in all required fields.');
+      showAlert(alertBox, 'error', 'Please fill in all required fields.');
       return;
     }
 
     if (!isValidEmail(email)) {
-      showAlert(alertBox, 'error', '<i class="fa-solid fa-triangle-exclamation"></i> Please provide a valid email address.');
+      showAlert(alertBox, 'error', 'Please provide a valid email address.');
       return;
     }
 
-    // Set button loading state
     const originalBtnText = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Message...';
+    submitBtn.replaceChildren(createIcon('fa-solid fa-spinner fa-spin'), createTextElement('span', '', 'Sending Message...'));
 
-    // Simulate async submission delay (1.2 seconds)
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnText;
+    try {
+      const { error } = await getSupabaseClient()
+        .from('contact_messages')
+        .insert({ name, email, subject, message });
+      if (error) throw error;
 
-      showAlert(alertBox, 'success', '<i class="fa-solid fa-circle-check"></i> Thank you, ' + name + '! Your message was sent successfully to Bonsa Ahmed. I will respond to your email promptly.');
+      showAlert(alertBox, 'success', `Thank you, ${name}! Your message has been sent.`);
       contactForm.reset();
-
-      // Clear alert after 6 seconds
       setTimeout(() => {
         alertBox.style.display = 'none';
         alertBox.className = 'form-status-alert';
       }, 6000);
-    }, 1200);
+    } catch (error) {
+      console.error('Unable to submit the contact message to Supabase.', error);
+      showAlert(alertBox, 'error', 'Your message could not be sent. Please try again later.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnText;
+    }
   });
 }
 
@@ -620,9 +1049,10 @@ function isValidEmail(email) {
   return emailRegex.test(email);
 }
 
-function showAlert(element, type, htmlMessage) {
+function showAlert(element, type, message) {
   element.className = `form-status-alert ${type}`;
-  element.innerHTML = htmlMessage;
+  const icon = type === 'success' ? 'fa-solid fa-circle-check' : 'fa-solid fa-triangle-exclamation';
+  element.replaceChildren(createIcon(icon), createTextElement('span', '', message));
   element.style.display = 'flex';
 }
 

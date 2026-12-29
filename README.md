@@ -23,6 +23,7 @@ myportifolio/
 ├── index.html                  # Main HTML markup containing all semantic sections
 ├── style.css                   # Design system, responsive layout, themes & animations
 ├── script.js                   # Interactive controls, 3D-style scene & portfolio behavior
+├── supabase-setup.sql           # Supabase tables, RLS policies & portfolio seed data
 ├── assets/
 │   └── images/                 # Crisp vector SVG illustrations and architecture diagrams
 │       ├── profile-bonsa.jpg   # User-provided portrait used in Hero and About Me
@@ -102,6 +103,11 @@ myportifolio/
 ---
 
 ## 🚀 How to Run the Website
+
+### Supabase Setup
+1. Run `supabase-setup.sql` in the Supabase SQL Editor to create the tables, row-level security policies, and initial portfolio data.
+2. The Supabase project URL and publishable key are configured in `script.js`. Publishable keys are intended for browser use; never put a database password or secret/service-role key in frontend code.
+3. Serve the site using one of the options below. If Supabase data is unavailable, the page keeps its built-in project content and reports the data-loading issue.
 
 ### Option 1: Direct Browser Opening (No Setup Required)
 Double-click `index.html` or right-click `index.html` -> **Open with** -> **Google Chrome** / **Microsoft Edge** / **Firefox**.
